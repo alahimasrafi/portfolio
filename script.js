@@ -1,0 +1,10 @@
+const $=s=>document.querySelector(s),dlg=$('#dlg');
+$('#y').textContent=new Date().getFullYear();
+$('#menu').onclick=e=>{const o=$('#links').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
+$('#links').onclick=()=>$('#links').classList.remove('open');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+PROJECTS.forEach((p,i)=>{const b=document.createElement('button');b.className='card pcard';
+b.innerHTML=`<time>${esc(p.period)}</time><h3>${esc(p.title)}</h3><p>${esc(p.overview)}</p><span class="more">View details</span>`;
+b.onclick=()=>{$('#dbody').innerHTML=`<time>${esc(p.period)}</time><h3 id="dt">${esc(p.title)}</h3><h4>Overview</h4><p>${esc(p.overview)}</p><h4>Technical description</h4><p>${esc(p.technical)}</p><h4>My contribution</h4><p>${esc(p.role)}</p><h4>Skills and tools</h4><p class="tags">${p.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</p>${p.link?`<p><a class="btn primary" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel||'Open link')}</a></p>`:''}`;dlg.showModal()};
+$('#grid').append(b)});
+$('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
